@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Canteen Food Ordering</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 640px; margin: 30px auto; padding: 0 12px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; }
+    input[type=number] { width: 60px; }
+    button { padding: 8px 16px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Canteen Menu</h1>
+  <p><a href="/orders">View all orders</a></p>
+  <form method="post" action="/order">
+    <p>Your name: <input type="text" name="customerName" required></p>
+    <table>
+      <tr><th>Item</th><th>Price (₹)</th><th>Qty</th></tr>
+      <tr th:each="m : ${menu}">
+        <td th:text="${m.name}"></td>
+        <td th:text="${m.price}"></td>
+        <td><input type="number" min="0" value="0" th:name="'qty_' + ${m.id}"></td>
+      </tr>
+    </table>
+    <button type="submit">Place Order</button>
+  </form>
+</body>
+</html>

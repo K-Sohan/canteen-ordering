@@ -1,0 +1,8 @@
+services:
+  canteen:
+    build: .
+    image: canteen-ordering:1.0
+    container_name: canteen-app
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
