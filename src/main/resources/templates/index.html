@@ -1,30 +1,83 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Canteen Food Ordering</title>
-  <style>
-    body { font-family: Arial, sans-serif; max-width: 640px; margin: 30px auto; padding: 0 12px; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; }
-    input[type=number] { width: 60px; }
-    button { padding: 8px 16px; margin-top: 12px; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canteen | Menu</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-  <h1>Canteen Menu</h1>
-  <p><a href="/orders">View all orders</a></p>
-  <form method="post" action="/order">
-    <p>Your name: <input type="text" name="customerName" required></p>
-    <table>
-      <tr><th>Item</th><th>Price (₹)</th><th>Qty</th></tr>
-      <tr th:each="m : ${menu}">
-        <td th:text="${m.name}"></td>
-        <td th:text="${m.price}"></td>
-        <td><input type="number" min="0" value="0" th:name="'qty_' + ${m.id}"></td>
-      </tr>
-    </table>
-    <button type="submit">Place Order</button>
+<header class="board">
+  <div class="board-inner">
+    <nav class="nav">
+      <a href="/" class="active">Menu</a>
+      <a href="/orders">Orders</a>
+    </nav>
+    <h1>Today's Canteen Menu</h1>
+    <p>Pick your meal and we'll have it ready.</p>
+  </div>
+</header>
+
+<main>
+  <form method="post" action="/order" id="orderForm">
+    <h2>Menu</h2>
+    <ul class="menu">
+      <li th:each="m : ${menu}" th:attr="data-price=${m.price},data-name=${m.name}">
+        <span class="dish"><span class="emoji" aria-hidden="true"></span><span th:text="${m.name}"></span></span>
+        <span class="leader" aria-hidden="true"></span>
+        <span class="price" th:text="'₹' + ${#numbers.formatDecimal(m.price,1,0)}"></span>
+        <div class="stepper">
+          <button type="button" class="minus" aria-label="Remove one">−</button>
+          <input type="number" min="0" value="0" th:name="'qty_' + ${m.id}" aria-label="Quantity">
+          <button type="button" class="plus" aria-label="Add one">+</button>
+        </div>
+      </li>
+    </ul>
+
+    <div class="bar">
+      <div class="bar-inner">
+        <input type="text" name="customerName" placeholder="Your name" required aria-label="Your name">
+        <div class="total"><small id="count">No items yet</small><strong id="total">₹0</strong></div>
+        <button type="submit" class="btn" id="placeBtn" disabled>Place order</button>
+      </div>
+    </div>
   </form>
+</main>
+
+<script>
+  var emojis = {biryani:'🍛', dosa:'🥞', samosa:'🥟', rice:'🍚', tea:'🍵', coffee:'🧋'};
+  var rows = document.querySelectorAll('.menu li');
+  var totalEl = document.getElementById('total');
+  var countEl = document.getElementById('count');
+  var btn = document.getElementById('placeBtn');
+
+  function update() {
+    var total = 0, count = 0;
+    rows.forEach(function (row) {
+      var input = row.querySelector('input');
+      var qty = Math.max(0, parseInt(input.value, 10) || 0);
+      input.value = qty;
+      total += qty * parseFloat(row.dataset.price);
+      count += qty;
+      row.querySelector('.stepper').classList.toggle('has-qty', qty > 0);
+    });
+    totalEl.textContent = '₹' + Math.round(total);
+    countEl.textContent = count === 0 ? 'No items yet' : count + (count === 1 ? ' item' : ' items');
+    btn.disabled = count === 0;
+  }
+
+  rows.forEach(function (row) {
+    var name = row.dataset.name.toLowerCase();
+    var icon = '🍽️';
+    Object.keys(emojis).forEach(function (key) { if (name.indexOf(key) !== -1) icon = emojis[key]; });
+    row.querySelector('.emoji').textContent = icon;
+
+    var input = row.querySelector('input');
+    row.querySelector('.plus').addEventListener('click', function () { input.value = (parseInt(input.value, 10) || 0) + 1; update(); });
+    row.querySelector('.minus').addEventListener('click', function () { input.value = (parseInt(input.value, 10) || 0) - 1; update(); });
+    input.addEventListener('input', update);
+  });
+  update();
+</script>
 </body>
 </html>

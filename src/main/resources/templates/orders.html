@@ -1,31 +1,48 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Orders</title>
-  <style>
-    body { font-family: Arial, sans-serif; max-width: 800px; margin: 30px auto; padding: 0 12px; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canteen | Orders</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-  <h1>Order Tracking</h1>
-  <p><a href="/">Back to menu</a></p>
-  <table>
-    <tr><th>#</th><th>Customer</th><th>Items</th><th>Total (₹)</th><th>Status</th><th></th></tr>
-    <tr th:each="o : ${orders}">
-      <td th:text="${o.id}"></td>
-      <td th:text="${o.customerName}"></td>
-      <td th:text="${o.items}"></td>
-      <td th:text="${o.total}"></td>
-      <td th:text="${o.status}"></td>
-      <td>
-        <form th:if="${o.status != 'READY'}" method="post" th:action="@{/orders/{id}/next(id=${o.id})}">
-          <button type="submit">Next status</button>
-        </form>
-      </td>
-    </tr>
-  </table>
+<header class="board">
+  <div class="board-inner">
+    <nav class="nav">
+      <a href="/">Menu</a>
+      <a href="/orders" class="active">Orders</a>
+    </nav>
+    <h1>Order Tracking</h1>
+    <p>Follow each order from the counter to pickup.</p>
+  </div>
+</header>
+
+<main>
+  <div class="empty" th:if="${#lists.isEmpty(orders)}">
+    <p>No orders yet.</p>
+    <p><a href="/">Go to the menu</a> and place the first one.</p>
+  </div>
+
+  <article class="ticket" th:each="o : ${orders}" th:classappend="'is-' + ${o.status}">
+    <div class="ticket-head">
+      <div class="ticket-id">Order #<span th:text="${o.id}"></span> <span th:text="'· ' + ${o.customerName}"></span></div>
+      <span class="pill" th:text="${o.status == 'PLACED' ? 'Placed' : (o.status == 'PREPARING' ? 'Preparing' : 'Ready')}"></span>
+    </div>
+    <p class="items" th:text="${o.items}"></p>
+    <div class="track">
+      <div class="seg on">Placed</div>
+      <div class="seg" th:classappend="${o.status != 'PLACED'} ? 'on'">Preparing</div>
+      <div class="seg" th:classappend="${o.status == 'READY'} ? 'on'">Ready</div>
+    </div>
+    <div class="ticket-foot">
+      <span class="ticket-total" th:text="'₹' + ${#numbers.formatDecimal(o.total,1,0)}"></span>
+      <span class="ready-note" th:if="${o.status == 'READY'}">Ready for pickup</span>
+      <form th:if="${o.status != 'READY'}" method="post" th:action="@{/orders/{id}/next(id=${o.id})}">
+        <button type="submit" class="btn dark" th:text="${o.status == 'PLACED' ? 'Start preparing' : 'Mark ready'}"></button>
+      </form>
+    </div>
+  </article>
+</main>
 </body>
 </html>
