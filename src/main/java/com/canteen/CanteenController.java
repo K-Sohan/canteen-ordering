@@ -11,6 +11,8 @@ import java.util.Optional;
 @Controller
 public class CanteenController {
     private static final int MINUTES_PER_ORDER = 3;
+    private static final int MAX_QTY_PER_ITEM = 20;
+    private static final int MAX_NAME_LENGTH = 40;
 
     private final MenuItemRepository menuRepo;
     private final FoodOrderRepository orderRepo;
@@ -29,12 +31,18 @@ public class CanteenController {
     @PostMapping("/order")
     public String placeOrder(@RequestParam String customerName,
                              @RequestParam Map<String, String> params) {
+        String name = customerName.trim();
+        if (name.isEmpty()) return "redirect:/";
+        if (name.length() > MAX_NAME_LENGTH) name = name.substring(0, MAX_NAME_LENGTH);
+
         double total = 0;
         StringBuilder items = new StringBuilder();
         for (MenuItem m : menuRepo.findAll()) {
+            if (!m.isAvailable()) continue;
             int qty = 0;
             try { qty = Integer.parseInt(params.getOrDefault("qty_" + m.getId(), "0")); }
             catch (NumberFormatException ignored) {}
+            qty = Math.min(Math.max(qty, 0), MAX_QTY_PER_ITEM);
             if (qty > 0) {
                 total += qty * m.getPrice();
                 if (items.length() > 0) items.append(", ");
@@ -42,22 +50,24 @@ public class CanteenController {
             }
         }
         if (total == 0) return "redirect:/";
-        FoodOrder saved = orderRepo.save(new FoodOrder(customerName.trim(), items.toString(), total));
-        return "redirect:/track/" + saved.getId();
+        FoodOrder saved = orderRepo.save(new FoodOrder(name, items.toString(), total));
+        return "redirect:/track/" + saved.getTrackingCode();
     }
 
     @GetMapping("/track")
-    public String lookup(@RequestParam(required = false) Long id) {
-        return id == null ? "redirect:/" : "redirect:/track/" + id;
+    public String lookup(@RequestParam(required = false) String code) {
+        if (code == null) return "redirect:/";
+        String clean = code.replaceAll("[^A-Za-z0-9]", "").toUpperCase();
+        return clean.isEmpty() ? "redirect:/" : "redirect:/track/" + clean;
     }
 
-    @GetMapping("/track/{id}")
-    public String track(@PathVariable Long id, Model model) {
-        Optional<FoodOrder> found = orderRepo.findById(id);
+    @GetMapping("/track/{code}")
+    public String track(@PathVariable String code, Model model) {
+        Optional<FoodOrder> found = orderRepo.findByTrackingCode(code.toUpperCase());
         model.addAttribute("order", found.orElse(null));
-        model.addAttribute("searchedId", id);
+        model.addAttribute("searchedCode", code);
         if (found.isPresent()) {
-            long ahead = orderRepo.countByIdLessThanAndStatusNot(id, "READY");
+            long ahead = orderRepo.countByIdLessThanAndStatusNot(found.get().getId(), "READY");
             model.addAttribute("waitMinutes", (ahead + 1) * MINUTES_PER_ORDER);
             model.addAttribute("ahead", ahead);
         }

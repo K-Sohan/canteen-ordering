@@ -3,39 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Canteen | Edit menu</title>
+  <title>Campus Canteen | Edit menu</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍛</text></svg>">
   <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <header class="board">
   <div class="board-inner">
-    <nav class="nav">
-      <a href="/admin">Orders</a>
-      <a href="/admin/menu" class="active">Edit menu</a>
-      <a href="/admin/logout">Log out</a>
-    </nav>
+    <div class="topbar">
+      <a class="brand" href="/admin">Campus Canteen</a>
+      <nav class="nav">
+        <a href="/admin">Orders</a>
+        <a href="/admin/menu" class="active">Edit menu</a>
+        <a href="/admin/logout">Log out</a>
+      </nav>
+    </div>
     <h1>Edit Menu</h1>
-    <p>Add new dishes or remove ones that are sold out.</p>
   </div>
 </header>
 
 <main>
   <form method="post" action="/admin/menu" class="panel inline">
-    <input type="text" name="name" placeholder="Dish name" required aria-label="Dish name">
-    <input type="number" name="price" min="1" step="1" placeholder="Price (₹)" required aria-label="Price">
+    <input type="text" name="name" maxlength="40" placeholder="Dish name" required aria-label="Dish name">
+    <input type="number" name="price" min="1" max="5000" step="1" placeholder="Price (₹)" required aria-label="Price">
     <button type="submit" class="btn">Add dish</button>
   </form>
 
   <ul class="menu">
-    <li th:each="m : ${menu}">
+    <li th:each="m : ${menu}" th:classappend="${!m.available} ? 'soldout'">
       <span class="dish" th:text="${m.name}"></span>
       <span class="leader" aria-hidden="true"></span>
       <span class="price" th:text="'₹' + ${#numbers.formatDecimal(m.price,1,0)}"></span>
-      <form method="post" th:action="@{/admin/menu/{id}/delete(id=${m.id})}">
-        <button type="submit" class="btn dark">Remove</button>
-      </form>
+      <div class="actions">
+        <form method="post" th:action="@{/admin/menu/{id}/toggle(id=${m.id})}">
+          <button type="submit" class="btn ghost small" th:text="${m.available ? 'Mark sold out' : 'Mark available'}"></button>
+        </form>
+        <form method="post" th:action="@{/admin/menu/{id}/delete(id=${m.id})}" onsubmit="return confirm('Remove this dish from the menu?')">
+          <button type="submit" class="btn dark small">Remove</button>
+        </form>
+      </div>
     </li>
   </ul>
 </main>
+<footer class="site-footer">Built with Spring Boot, Maven, Docker and Jenkins.</footer>
 </body>
 </html>

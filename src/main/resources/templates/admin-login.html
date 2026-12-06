@@ -3,18 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Canteen | Staff login</title>
+  <title>Campus Canteen | Staff login</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍛</text></svg>">
   <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <header class="board">
   <div class="board-inner">
-    <nav class="nav">
-      <a href="/">Menu</a>
-      <a href="/admin/login" class="active">Staff login</a>
-    </nav>
+    <div class="topbar">
+      <a class="brand" href="/">Campus Canteen</a>
+      <nav class="nav">
+        <a href="/">Menu</a>
+        <a href="/admin/login" class="active">Staff login</a>
+      </nav>
+    </div>
     <h1>Staff Login</h1>
-    <p>Only canteen staff can update orders and the menu.</p>
   </div>
 </header>
 
@@ -26,5 +29,6 @@
     <button type="submit" class="btn">Log in</button>
   </form>
 </main>
+<footer class="site-footer">Built with Spring Boot, Maven, Docker and Jenkins.</footer>
 </body>
 </html>

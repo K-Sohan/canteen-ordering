@@ -66,7 +66,16 @@ public class AdminController {
 
     @PostMapping("/admin/menu")
     public String addItem(@RequestParam String name, @RequestParam double price) {
-        if (!name.isBlank() && price > 0) menuRepo.save(new MenuItem(name.trim(), price));
+        String clean = name.trim();
+        if (!clean.isEmpty() && clean.length() <= 40 && price > 0 && price <= 5000) {
+            menuRepo.save(new MenuItem(clean, price));
+        }
+        return "redirect:/admin/menu";
+    }
+
+    @PostMapping("/admin/menu/{id}/toggle")
+    public String toggle(@PathVariable Long id) {
+        menuRepo.findById(id).ifPresent(m -> { m.setAvailable(!m.isAvailable()); menuRepo.save(m); });
         return "redirect:/admin/menu";
     }
 

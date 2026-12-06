@@ -3,52 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Canteen | Menu</title>
+  <title>Campus Canteen | Menu</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍛</text></svg>">
   <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <header class="board">
   <div class="board-inner">
-    <nav class="nav">
-      <a href="/" class="active">Menu</a>
-      <a href="/admin/login">Staff login</a>
-    </nav>
-    <h1>Today's Canteen Menu</h1>
-    <p>Pick your meal and we'll have it ready.</p>
+    <div class="topbar">
+      <a class="brand" href="/">Campus Canteen</a>
+      <nav class="nav">
+        <a href="/" class="active">Menu</a>
+        <a href="/admin/login">Staff login</a>
+      </nav>
+    </div>
+    <h1>Today's Menu</h1>
   </div>
 </header>
 
 <main>
   <form method="get" action="/track" class="lookup">
-    <label for="trackId">Already ordered?</label>
-    <input type="number" id="trackId" name="id" min="1" placeholder="Order number" required>
+    <label for="trackCode">Already ordered?</label>
+    <input type="text" id="trackCode" name="code" maxlength="6" placeholder="Tracking code" required style="text-transform:uppercase">
     <button type="submit" class="btn dark">Track order</button>
   </form>
 
   <form method="post" action="/order" id="orderForm">
     <h2>Menu</h2>
     <ul class="menu">
-      <li th:each="m : ${menu}" th:attr="data-price=${m.price},data-name=${m.name}">
+      <li th:each="m : ${menu}" th:classappend="${!m.available} ? 'soldout'" th:attr="data-price=${m.price},data-name=${m.name}">
         <span class="dish"><span class="emoji" aria-hidden="true"></span><span th:text="${m.name}"></span></span>
         <span class="leader" aria-hidden="true"></span>
         <span class="price" th:text="'₹' + ${#numbers.formatDecimal(m.price,1,0)}"></span>
-        <div class="stepper">
+        <div class="stepper" th:if="${m.available}">
           <button type="button" class="minus" aria-label="Remove one">−</button>
-          <input type="number" min="0" value="0" th:name="'qty_' + ${m.id}" aria-label="Quantity">
+          <input type="number" min="0" max="20" value="0" th:name="'qty_' + ${m.id}" aria-label="Quantity">
           <button type="button" class="plus" aria-label="Add one">+</button>
         </div>
+        <span class="tag" th:unless="${m.available}">Sold out</span>
       </li>
     </ul>
 
     <div class="bar">
       <div class="bar-inner">
-        <input type="text" name="customerName" placeholder="Your name" required aria-label="Your name">
+        <input type="text" name="customerName" maxlength="40" placeholder="Your name" required aria-label="Your name">
         <div class="total"><small id="count">No items yet</small><strong id="total">₹0</strong></div>
         <button type="submit" class="btn" id="placeBtn" disabled>Place order</button>
       </div>
     </div>
   </form>
 </main>
+<footer class="site-footer has-bar">Built with Spring Boot, Maven, Docker and Jenkins.</footer>
 
 <script>
   var emojis = {biryani:'🍛', dosa:'🥞', samosa:'🥟', rice:'🍚', tea:'🍵', coffee:'🧋'};
@@ -61,7 +66,8 @@
     var total = 0, count = 0;
     rows.forEach(function (row) {
       var input = row.querySelector('input');
-      var qty = Math.max(0, parseInt(input.value, 10) || 0);
+      if (!input) return;
+      var qty = Math.min(20, Math.max(0, parseInt(input.value, 10) || 0));
       input.value = qty;
       total += qty * parseFloat(row.dataset.price);
       count += qty;
@@ -79,6 +85,7 @@
     row.querySelector('.emoji').textContent = icon;
 
     var input = row.querySelector('input');
+    if (!input) return;
     row.querySelector('.plus').addEventListener('click', function () { input.value = (parseInt(input.value, 10) || 0) + 1; update(); });
     row.querySelector('.minus').addEventListener('click', function () { input.value = (parseInt(input.value, 10) || 0) - 1; update(); });
     input.addEventListener('input', update);

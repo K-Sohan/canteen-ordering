@@ -8,15 +8,17 @@ body{margin:0;background:var(--paper);color:var(--ink);
 
 /* Header styled like a canteen chalkboard */
 .board{background:var(--board);color:#f2f5ef;border-bottom:6px solid var(--turmeric)}
-.board-inner{max-width:760px;margin:0 auto;padding:22px 20px 26px}
-.nav{display:flex;gap:6px;margin-bottom:20px}
+.board-inner{max-width:760px;margin:0 auto;padding:18px 20px 30px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:1.15rem;font-weight:700;color:#fff;text-decoration:none}
+.nav{display:flex;gap:6px}
 .nav a{color:#cfe0d3;text-decoration:none;padding:6px 14px;border-radius:999px;font-size:.95rem}
 .nav a:hover{background:rgba(255,255,255,.08)}
 .nav a.active{background:rgba(255,255,255,.16);color:#fff;font-weight:600}
 .board h1{font-family:Georgia,"Times New Roman",serif;font-size:2.6rem;line-height:1.1;margin:0;font-weight:700}
 .board p{margin:8px 0 0;color:#b9cfbf}
 
-main{max-width:760px;margin:0 auto;padding:26px 20px 150px}
+main{max-width:760px;margin:0 auto;padding:26px 20px 20px}
 h2{font-family:Georgia,"Times New Roman",serif;font-size:1.35rem;margin:0 0 4px}
 
 /* Menu rows with dotted price leaders */
@@ -98,3 +100,12 @@ a.btn{display:inline-block;text-decoration:none}
 .stat{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px}
 .stat strong{display:block;font-family:Georgia,serif;font-size:1.7rem}
 .stat span{color:var(--muted);font-size:.9rem}
+
+/* Footer, sold-out, menu admin */
+.site-footer{max-width:760px;margin:30px auto 0;padding:18px 20px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.site-footer.has-bar{padding-bottom:130px}
+.menu li.soldout .dish,.menu li.soldout .price{opacity:.45}
+.tag{padding:4px 12px;border-radius:999px;background:#f3dfda;color:#8a2c1b;font-weight:700;font-size:.85rem}
+.actions{display:flex;gap:8px}
+.btn.ghost{background:#fff;color:var(--board);border:1px solid var(--line)}
+.btn.small{padding:8px 14px;font-size:.9rem}

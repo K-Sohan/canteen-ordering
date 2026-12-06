@@ -3,19 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Canteen | Kitchen dashboard</title>
+  <meta http-equiv="refresh" content="15">
+  <title>Campus Canteen | Kitchen</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍛</text></svg>">
   <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <header class="board">
   <div class="board-inner">
-    <nav class="nav">
-      <a href="/admin" class="active">Orders</a>
-      <a href="/admin/menu">Edit menu</a>
-      <a href="/admin/logout">Log out</a>
-    </nav>
+    <div class="topbar">
+      <a class="brand" href="/admin">Campus Canteen</a>
+      <nav class="nav">
+        <a href="/admin" class="active">Orders</a>
+        <a href="/admin/menu">Edit menu</a>
+        <a href="/admin/logout">Log out</a>
+      </nav>
+    </div>
     <h1>Kitchen Dashboard</h1>
-    <p>Update each order as it moves through the kitchen.</p>
   </div>
 </header>
 
@@ -27,7 +31,7 @@
   </div>
 
   <div class="empty" th:if="${#lists.isEmpty(orders)}">
-    <p>No orders yet. New orders show up here as soon as customers place them.</p>
+    <p>No orders yet. New orders appear here as soon as customers place them.</p>
   </div>
 
   <article class="ticket" th:each="o : ${orders}" th:classappend="'is-' + ${o.status}">
@@ -50,5 +54,6 @@
     </div>
   </article>
 </main>
+<footer class="site-footer">Built with Spring Boot, Maven, Docker and Jenkins.</footer>
 </body>
 </html>

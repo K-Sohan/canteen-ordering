@@ -4,25 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="refresh" content="5" th:if="${order != null and order.status != 'READY'}">
-  <title>Canteen | Track order</title>
+  <title>Campus Canteen | Your order</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍛</text></svg>">
   <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <header class="board">
   <div class="board-inner">
-    <nav class="nav">
-      <a href="/">Menu</a>
-      <a href="/admin/login">Staff login</a>
-    </nav>
+    <div class="topbar">
+      <a class="brand" href="/">Campus Canteen</a>
+      <nav class="nav">
+        <a href="/">Menu</a>
+        <a href="/admin/login">Staff login</a>
+      </nav>
+    </div>
     <h1>Your Order</h1>
-    <p>This page updates by itself, so keep it open.</p>
   </div>
 </header>
 
 <main>
   <div class="empty" th:if="${order == null}">
-    <p th:text="'We could not find order #' + ${searchedId} + '.'"></p>
-    <p>Check the number and <a href="/">try again from the menu page</a>.</p>
+    <p th:text="'We could not find an order with code ' + ${searchedCode} + '.'"></p>
+    <p>Check the code and <a href="/">try again from the menu page</a>.</p>
   </div>
 
   <article class="ticket" th:if="${order != null}" th:classappend="'is-' + ${order.status}">
@@ -37,16 +40,18 @@
       <div class="seg" th:classappend="${order.status == 'READY'} ? 'on'">Ready</div>
     </div>
     <p class="note" th:if="${order.status == 'PLACED'}"
-       th:text="'We have your order. Estimated wait: about ' + ${waitMinutes} + ' min (' + ${ahead} + ' ahead of you).'"></p>
+       th:text="'Estimated wait: about ' + ${waitMinutes} + ' min (' + ${ahead} + ' ahead of you).'"></p>
     <p class="note" th:if="${order.status == 'PREPARING'}"
-       th:text="'The kitchen is preparing your order. Estimated wait: about ' + ${waitMinutes} + ' min.'"></p>
+       th:text="'Being prepared now. Estimated wait: about ' + ${waitMinutes} + ' min.'"></p>
     <p class="note ready-note" th:if="${order.status == 'READY'}"
-       th:text="'Your order is ready. Show order number ' + ${order.id} + ' at the counter.'"></p>
+       th:text="'Ready for pickup. Show order number ' + ${order.id} + ' at the counter.'"></p>
+    <p class="note" th:text="'Tracking code: ' + ${order.trackingCode}"></p>
     <div class="ticket-foot">
       <span class="ticket-total" th:text="'₹' + ${#numbers.formatDecimal(order.total,1,0)}"></span>
       <a class="btn dark" href="/">Order more</a>
     </div>
   </article>
 </main>
+<footer class="site-footer">Built with Spring Boot, Maven, Docker and Jenkins.</footer>
 </body>
 </html>
