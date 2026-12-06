@@ -1,10 +1,38 @@
+name: canteen
+
 services:
+  db:
+    image: mysql:8.0
+    container_name: canteen-db
+    environment:
+      MYSQL_DATABASE: canteen
+      MYSQL_USER: canteen
+      MYSQL_PASSWORD: canteen123
+      MYSQL_ROOT_PASSWORD: root123
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot123"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
   canteen:
     build: .
     image: canteen-ordering:1.0
     container_name: canteen-app
+    depends_on:
+      db:
+        condition: service_healthy
     ports:
       - "8085:8080"
     environment:
-      - ADMIN_PASSWORD=canteen123
+      ADMIN_PASSWORD: canteen123
+      DB_URL: "jdbc:mysql://db:3306/canteen?allowPublicKeyRetrieval=true&useSSL=false"
+      DB_USER: canteen
+      DB_PASSWORD: canteen123
     restart: unless-stopped
+
+volumes:
+  db-data:
