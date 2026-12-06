@@ -109,3 +109,16 @@ a.btn{display:inline-block;text-decoration:none}
 .actions{display:flex;gap:8px}
 .btn.ghost{background:#fff;color:var(--board);border:1px solid var(--line)}
 .btn.small{padding:8px 14px;font-size:.9rem}
+
+/* Centered login card */
+.login-wrap{display:flex;justify-content:center;align-items:center;min-height:50vh}
+.login-card{width:100%;max-width:380px;margin:0;padding:28px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(31,61,46,.08);text-align:center}
+.login-card input{text-align:center}
+.login-card .btn{width:100%}
+
+/* Small polish */
+.menu li{transition:background .15s}
+.menu li:hover{background:rgba(31,61,46,.04)}
+.ticket,.lookup,.stat{box-shadow:0 1px 3px rgba(31,61,46,.06)}
+.stat{border-top:4px solid var(--turmeric)}
+.btn:active{transform:translateY(1px)}

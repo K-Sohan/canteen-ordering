@@ -22,12 +22,14 @@
 </header>
 
 <main>
-  <form method="post" action="/admin/login" class="panel">
-    <label for="password">Password</label>
-    <input type="password" id="password" name="password" required autofocus>
-    <p class="error" th:if="${error}">That password is not correct. Try again.</p>
-    <button type="submit" class="btn">Log in</button>
-  </form>
+  <div class="login-wrap">
+    <form method="post" action="/admin/login" class="panel login-card">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required autofocus>
+      <p class="error" th:if="${error}">That password is not correct. Try again.</p>
+      <button type="submit" class="btn">Log in</button>
+    </form>
+  </div>
 </main>
 <footer class="site-footer">Built with Spring Boot, Maven, Docker and Jenkins.</footer>
 </body>
