@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canteen | Edit menu</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="board">
+  <div class="board-inner">
+    <nav class="nav">
+      <a href="/admin">Orders</a>
+      <a href="/admin/menu" class="active">Edit menu</a>
+      <a href="/admin/logout">Log out</a>
+    </nav>
+    <h1>Edit Menu</h1>
+    <p>Add new dishes or remove ones that are sold out.</p>
+  </div>
+</header>
+
+<main>
+  <form method="post" action="/admin/menu" class="panel inline">
+    <input type="text" name="name" placeholder="Dish name" required aria-label="Dish name">
+    <input type="number" name="price" min="1" step="1" placeholder="Price (₹)" required aria-label="Price">
+    <button type="submit" class="btn">Add dish</button>
+  </form>
+
+  <ul class="menu">
+    <li th:each="m : ${menu}">
+      <span class="dish" th:text="${m.name}"></span>
+      <span class="leader" aria-hidden="true"></span>
+      <span class="price" th:text="'₹' + ${#numbers.formatDecimal(m.price,1,0)}"></span>
+      <form method="post" th:action="@{/admin/menu/{id}/delete(id=${m.id})}">
+        <button type="submit" class="btn dark">Remove</button>
+      </form>
+    </li>
+  </ul>
+</main>
+</body>
+</html>

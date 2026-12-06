@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canteen | Staff login</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="board">
+  <div class="board-inner">
+    <nav class="nav">
+      <a href="/">Menu</a>
+      <a href="/admin/login" class="active">Staff login</a>
+    </nav>
+    <h1>Staff Login</h1>
+    <p>Only canteen staff can update orders and the menu.</p>
+  </div>
+</header>
+
+<main>
+  <form method="post" action="/admin/login" class="panel">
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" required autofocus>
+    <p class="error" th:if="${error}">That password is not correct. Try again.</p>
+    <button type="submit" class="btn">Log in</button>
+  </form>
+</main>
+</body>
+</html>

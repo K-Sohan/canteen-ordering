@@ -3,25 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Canteen | Orders</title>
+  <title>Canteen | Kitchen dashboard</title>
   <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <header class="board">
   <div class="board-inner">
     <nav class="nav">
-      <a href="/">Menu</a>
-      <a href="/orders" class="active">Orders</a>
+      <a href="/admin" class="active">Orders</a>
+      <a href="/admin/menu">Edit menu</a>
+      <a href="/admin/logout">Log out</a>
     </nav>
-    <h1>Order Tracking</h1>
-    <p>Follow each order from the counter to pickup.</p>
+    <h1>Kitchen Dashboard</h1>
+    <p>Update each order as it moves through the kitchen.</p>
   </div>
 </header>
 
 <main>
+  <div class="stats">
+    <div class="stat"><strong th:text="${orderCount}"></strong><span>Orders today</span></div>
+    <div class="stat"><strong th:text="${pendingCount}"></strong><span>Still to serve</span></div>
+    <div class="stat"><strong th:text="'₹' + ${#numbers.formatDecimal(revenue,1,0)}"></strong><span>Revenue</span></div>
+  </div>
+
   <div class="empty" th:if="${#lists.isEmpty(orders)}">
-    <p>No orders yet.</p>
-    <p><a href="/">Go to the menu</a> and place the first one.</p>
+    <p>No orders yet. New orders show up here as soon as customers place them.</p>
   </div>
 
   <article class="ticket" th:each="o : ${orders}" th:classappend="'is-' + ${o.status}">
@@ -38,7 +44,7 @@
     <div class="ticket-foot">
       <span class="ticket-total" th:text="'₹' + ${#numbers.formatDecimal(o.total,1,0)}"></span>
       <span class="ready-note" th:if="${o.status == 'READY'}">Ready for pickup</span>
-      <form th:if="${o.status != 'READY'}" method="post" th:action="@{/orders/{id}/next(id=${o.id})}">
+      <form th:if="${o.status != 'READY'}" method="post" th:action="@{/admin/orders/{id}/next(id=${o.id})}">
         <button type="submit" class="btn dark" th:text="${o.status == 'PLACED' ? 'Start preparing' : 'Mark ready'}"></button>
       </form>
     </div>

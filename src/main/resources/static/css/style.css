@@ -80,3 +80,21 @@ h2{font-family:Georgia,"Times New Roman",serif;font-size:1.35rem;margin:0 0 4px}
 @media (prefers-reduced-motion:no-preference){
   .stepper,.btn{transition:box-shadow .15s,background .15s}
 }
+
+/* Track, lookup, admin */
+.note{margin:0 0 14px;color:var(--ink)}
+.lookup{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:26px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.lookup label{font-weight:600}
+.lookup input{width:140px;padding:9px 12px;font-size:1rem;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.panel{display:flex;flex-direction:column;gap:12px;max-width:380px;margin-bottom:24px}
+.panel.inline{flex-direction:row;flex-wrap:wrap;max-width:none;align-items:center}
+.panel label{font-weight:600}
+.panel input{padding:11px 14px;font-size:1rem;border:1px solid var(--line);border-radius:10px;background:#fff}
+.panel.inline input[type=text]{flex:1;min-width:160px}
+.panel.inline input[type=number]{width:140px}
+.error{margin:0;color:#a3321f;font-weight:600}
+a.btn{display:inline-block;text-decoration:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.stat strong{display:block;font-family:Georgia,serif;font-size:1.7rem}
+.stat span{color:var(--muted);font-size:.9rem}

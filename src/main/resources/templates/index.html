@@ -11,7 +11,7 @@
   <div class="board-inner">
     <nav class="nav">
       <a href="/" class="active">Menu</a>
-      <a href="/orders">Orders</a>
+      <a href="/admin/login">Staff login</a>
     </nav>
     <h1>Today's Canteen Menu</h1>
     <p>Pick your meal and we'll have it ready.</p>
@@ -19,6 +19,12 @@
 </header>
 
 <main>
+  <form method="get" action="/track" class="lookup">
+    <label for="trackId">Already ordered?</label>
+    <input type="number" id="trackId" name="id" min="1" placeholder="Order number" required>
+    <button type="submit" class="btn dark">Track order</button>
+  </form>
+
   <form method="post" action="/order" id="orderForm">
     <h2>Menu</h2>
     <ul class="menu">

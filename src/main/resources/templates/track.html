@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="5" th:if="${order != null and order.status != 'READY'}">
+  <title>Canteen | Track order</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="board">
+  <div class="board-inner">
+    <nav class="nav">
+      <a href="/">Menu</a>
+      <a href="/admin/login">Staff login</a>
+    </nav>
+    <h1>Your Order</h1>
+    <p>This page updates by itself, so keep it open.</p>
+  </div>
+</header>
+
+<main>
+  <div class="empty" th:if="${order == null}">
+    <p th:text="'We could not find order #' + ${searchedId} + '.'"></p>
+    <p>Check the number and <a href="/">try again from the menu page</a>.</p>
+  </div>
+
+  <article class="ticket" th:if="${order != null}" th:classappend="'is-' + ${order.status}">
+    <div class="ticket-head">
+      <div class="ticket-id">Order #<span th:text="${order.id}"></span> <span th:text="'· ' + ${order.customerName}"></span></div>
+      <span class="pill" th:text="${order.status == 'PLACED' ? 'Placed' : (order.status == 'PREPARING' ? 'Preparing' : 'Ready')}"></span>
+    </div>
+    <p class="items" th:text="${order.items}"></p>
+    <div class="track">
+      <div class="seg on">Placed</div>
+      <div class="seg" th:classappend="${order.status != 'PLACED'} ? 'on'">Preparing</div>
+      <div class="seg" th:classappend="${order.status == 'READY'} ? 'on'">Ready</div>
+    </div>
+    <p class="note" th:if="${order.status == 'PLACED'}"
+       th:text="'We have your order. Estimated wait: about ' + ${waitMinutes} + ' min (' + ${ahead} + ' ahead of you).'"></p>
+    <p class="note" th:if="${order.status == 'PREPARING'}"
+       th:text="'The kitchen is preparing your order. Estimated wait: about ' + ${waitMinutes} + ' min.'"></p>
+    <p class="note ready-note" th:if="${order.status == 'READY'}"
+       th:text="'Your order is ready. Show order number ' + ${order.id} + ' at the counter.'"></p>
+    <div class="ticket-foot">
+      <span class="ticket-total" th:text="'₹' + ${#numbers.formatDecimal(order.total,1,0)}"></span>
+      <a class="btn dark" href="/">Order more</a>
+    </div>
+  </article>
+</main>
+</body>
+</html>
