@@ -51,21 +51,24 @@ public class CanteenController {
         }
         if (total == 0) return "redirect:/";
         FoodOrder saved = orderRepo.save(new FoodOrder(name, items.toString(), total));
-        return "redirect:/track/" + saved.getTrackingCode();
+        return "redirect:/track/" + saved.getId();
     }
 
     @GetMapping("/track")
-    public String lookup(@RequestParam(required = false) String code) {
-        if (code == null) return "redirect:/";
-        String clean = code.replaceAll("[^A-Za-z0-9]", "").toUpperCase();
-        return clean.isEmpty() ? "redirect:/" : "redirect:/track/" + clean;
+    public String lookup(@RequestParam(required = false) String id) {
+        if (id == null) return "redirect:/";
+        String digits = id.replaceAll("[^0-9]", "");
+        if (digits.isEmpty() || digits.length() > 9) return "redirect:/";
+        return "redirect:/track/" + digits;
     }
 
-    @GetMapping("/track/{code}")
-    public String track(@PathVariable String code, Model model) {
-        Optional<FoodOrder> found = orderRepo.findByTrackingCode(code.toUpperCase());
+    @GetMapping("/track/{id}")
+    public String track(@PathVariable String id, Model model) {
+        Optional<FoodOrder> found = Optional.empty();
+        try { found = orderRepo.findById(Long.parseLong(id)); }
+        catch (NumberFormatException ignored) {}
         model.addAttribute("order", found.orElse(null));
-        model.addAttribute("searchedCode", code);
+        model.addAttribute("searchedId", id);
         if (found.isPresent()) {
             long ahead = orderRepo.countByIdLessThanAndStatusNot(found.get().getId(), "READY");
             model.addAttribute("waitMinutes", (ahead + 1) * MINUTES_PER_ORDER);

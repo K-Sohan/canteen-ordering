@@ -24,8 +24,8 @@
 
 <main>
   <div class="empty" th:if="${order == null}">
-    <p th:text="'We could not find an order with code ' + ${searchedCode} + '.'"></p>
-    <p>Check the code and <a href="/">try again from the menu page</a>.</p>
+    <p th:text="'We could not find order #' + ${searchedId} + '.'"></p>
+    <p>Check the order number and <a href="/">try again from the menu page</a>.</p>
   </div>
 
   <article class="ticket" th:if="${order != null}" th:classappend="'is-' + ${order.status}">
@@ -45,7 +45,6 @@
        th:text="'Being prepared now. Estimated wait: about ' + ${waitMinutes} + ' min.'"></p>
     <p class="note ready-note" th:if="${order.status == 'READY'}"
        th:text="'Ready for pickup. Show order number ' + ${order.id} + ' at the counter.'"></p>
-    <p class="note" th:text="'Tracking code: ' + ${order.trackingCode}"></p>
     <div class="ticket-foot">
       <span class="ticket-total" th:text="'₹' + ${#numbers.formatDecimal(order.total,1,0)}"></span>
       <a class="btn dark" href="/">Order more</a>

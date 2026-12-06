@@ -25,10 +25,4 @@ class CanteenApplicationTests {
         o.advanceStatus();
         assertEquals("READY", o.getStatus());
     }
-
-    @Test
-    void orderGetsSixCharTrackingCode() {
-        FoodOrder o = new FoodOrder("Sohan", "Tea x2", 20);
-        assertEquals(6, o.getTrackingCode().length());
-    }
 }
